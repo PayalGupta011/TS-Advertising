@@ -19,16 +19,21 @@ const connectWithDnsFallback = async (mongoUri) => {
   }
 };
 
+let lastDbStatus = { configured: false, reason: "" };
+
 const connectDB = async ({ exitOnFailure = true } = {}) => {
-  const mongoUri = process.env.MONGO_URI;
+  const mongoUri = (process.env.MONGO_URI || "").trim();
+  lastDbStatus.configured = Boolean(mongoUri);
 
   if (!mongoUri) {
+    lastDbStatus.reason = "MONGO_URI environment variable is not set";
     console.error("MongoDB Connection Failed: MONGO_URI is not defined in .env");
     if (exitOnFailure) process.exit(1);
     return false;
   }
 
   if (mongoUri.includes("<db_username>") || mongoUri.includes("<db_password>")) {
+    lastDbStatus.reason = "MONGO_URI still contains placeholder credentials";
     console.error(
       "MongoDB Connection Failed: Please replace <db_username> / <db_password> placeholders in backend/.env with your actual MongoDB Atlas credentials."
     );
@@ -38,13 +43,20 @@ const connectDB = async ({ exitOnFailure = true } = {}) => {
 
   try {
     const conn = await connectWithDnsFallback(mongoUri);
+    lastDbStatus.reason = "";
     console.log(`MongoDB Connected Successfully: ${conn.connection.host}`);
     return true;
   } catch (error) {
+    lastDbStatus.reason = String(error.message || "Connection failed").replace(
+      /mongodb(\+srv)?:\/\/\S+/gi,
+      "[redacted]"
+    );
     console.error("MongoDB Connection Failed:", error.message);
     if (exitOnFailure) process.exit(1);
     return false;
   }
 };
+
+connectDB.getStatus = () => ({ ...lastDbStatus });
 
 module.exports = connectDB;

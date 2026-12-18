@@ -67,10 +67,13 @@ app.get("/", (_req, res) => {
   res.json({ success: true, message: "TS Advertising API is Running!" });
 });
 app.get("/api/health", (_req, res) => {
+  const dbStatus = connectDB.getStatus ? connectDB.getStatus() : {};
   res.json({
     success: true,
     status: "ok",
     dbConnected: mongoose.connection.readyState === 1,
+    dbConfigured: Boolean(dbStatus.configured),
+    dbReason: mongoose.connection.readyState === 1 ? "" : dbStatus.reason || "",
     timestamp: new Date().toISOString(),
   });
 });
