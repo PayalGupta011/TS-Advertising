@@ -25,13 +25,18 @@ app.use(
 
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
   .split(",")
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin) return callback(null, true);
+      const cleanOrigin = origin.replace(/\/+$/, "");
+      if (
+        allowedOrigins.includes(cleanOrigin) ||
+        /^https:\/\/ts-advertising[a-z0-9-]*\.vercel\.app$/i.test(cleanOrigin)
+      ) {
         return callback(null, true);
       }
       return callback(new Error("CORS policy: origin not allowed"));
