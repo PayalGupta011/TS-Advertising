@@ -13,6 +13,7 @@ import {
   Layers,
 } from "lucide-react";
 import badgeLogo from "../assets/ts-logo-badge.png";
+import aboutHeroBg from "../assets/about-hero-bg.jpg";
 import { useSite } from "../context/SiteContext";
 import api from "../services/api";
 import SeoHead from "../components/common/SeoHead";
@@ -71,82 +72,160 @@ export default function AboutPage() {
         canonicalPath="/about"
       />
 
-      {/* Compact Split Hero */}
-      <section className="bg-gradient-to-br from-white via-[#FCFAFF] to-[#F3EEFF] py-12 sm:py-16 border-b border-[#E8E5F8]">
-        <div className="max-w-[1320px] mx-auto px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      {/* Centered Translucent Purple-Tinted Hero with Crisp Studio Backdrop */}
+      <section className="relative overflow-hidden border-b border-[#DCD2FF] py-20 sm:py-24 lg:py-28 bg-[#4033B9]">
+        {/* Crisp Background Studio Image (clearly visible, no blur) */}
+        <motion.img
+          src={aboutHeroBg}
+          alt="TS Advertising creative digital studio"
+          initial={prefersReducedMotion ? false : { scale: 1.06, opacity: 0.85 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.0, ease: "easeOut" }}
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        {/* Transparent Royal-Purple Brand Tint (keeps photo details vivid) */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(64, 51, 185, 0.64) 0%, rgba(98, 84, 232, 0.48) 50%, rgba(75, 57, 207, 0.62) 100%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at center, rgba(44, 31, 148, 0.42) 0%, rgba(44, 31, 148, 0.14) 68%, transparent 100%)",
+          }}
+        />
+
+        {/* Subtle Floating Geometric Ring Accents */}
+        <motion.div
+          animate={prefersReducedMotion ? undefined : { y: [0, -10, 0], rotate: [0, 8, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full border border-white/15 bg-white/[0.04]"
+        />
+        <motion.div
+          animate={prefersReducedMotion ? undefined : { y: [0, 12, 0], rotate: [0, -8, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -bottom-28 -right-24 w-80 h-80 rounded-full border border-white/15 bg-white/[0.04]"
+        />
+
+        {/* Centered Hero Content */}
+        <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7"
+            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/18 backdrop-blur-md border border-white/35 shadow-[0_10px_24px_-10px_rgba(20,10,70,0.4)] mb-7"
           >
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#C8BDFB] text-xs font-bold uppercase tracking-wider text-[#4033B9] mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-[#6254E8]" /> About TS Advertising
+            <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center p-0.5 shrink-0">
+              <img
+                src={badgeLogo}
+                alt="TS Advertising emblem"
+                className="w-full h-full object-contain"
+              />
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#1A1446] leading-[1.1] tracking-tight">
-              Creative Craft Meets{" "}
-              <span className="relative inline-block text-[#6254E8]">
-                Smart Technology
-                <svg viewBox="0 0 280 12" className="w-full h-2.5 -mt-0.5 text-[#6254E8]" fill="none" preserveAspectRatio="none">
-                  <path d="M4 9C78 3 190 2 276 7" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
-                </svg>
-              </span>
-            </h1>
-            <p className="mt-4 text-sm sm:text-base text-[#4A4668] max-w-xl leading-relaxed">
-              Full-service digital marketing, creative studio, and IT solutions built to help brands stand out and scale online.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                to="/get-a-quote"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full ts-gradient-primary text-white text-sm font-semibold ts-glow hover:opacity-95 transition"
-              >
-                Start a Project <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border-[1.5px] border-[#C8BDFB] text-[#1A1446] text-sm font-semibold hover:border-[#6254E8] transition"
-              >
-                Explore Services
-              </Link>
-            </div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white">
+              About TS Advertising
+            </span>
+            <Sparkles className="w-3.5 h-3.5 text-[#E9E5FF]" />
           </motion.div>
 
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-5"
+          <h1 className="about-hero-heading text-white drop-shadow-[0_6px_26px_rgba(18,8,58,0.42)]">
+            <span className="block">
+              {["Creative", "Craft", "Meets"].map((word, idx) => (
+                <motion.span
+                  key={word}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, y: 28, filter: "blur(8px)" }
+                  }
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.08 + idx * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="inline-block mr-[0.26em] last:mr-0"
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </span>
+
+            <motion.span
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, y: 30, filter: "blur(10px)" }
+              }
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.65, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-block mt-1.5 relative pb-3"
+            >
+              <span className="about-hero-accent inline-block pr-1.5">
+                Smart Technology
+              </span>
+              <svg
+                viewBox="0 0 320 18"
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[92%] sm:w-full h-3.5 pointer-events-none"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <defs>
+                  <linearGradient id="about-swoosh-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#E9E5FF" />
+                    <stop offset="55%" stopColor="#FFFFFF" />
+                    <stop offset="100%" stopColor="#C4B5FD" />
+                  </linearGradient>
+                </defs>
+                <motion.path
+                  d="M4 12C90 3 224 3 316 10"
+                  stroke="url(#about-swoosh-grad)"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.85, delay: 0.58, ease: "easeOut" }}
+                />
+              </svg>
+            </motion.span>
+          </h1>
+
+          <motion.p
+            initial={
+              prefersReducedMotion
+                ? false
+                : { opacity: 0, y: 18, filter: "blur(6px)" }
+            }
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.55, delay: 0.5, ease: "easeOut" }}
+            className="about-hero-subtitle mt-6 font-medium text-[#F5F3FF] max-w-2xl mx-auto drop-shadow-[0_2px_12px_rgba(20,10,60,0.35)]"
           >
-            <div className="rounded-[28px] bg-white border-[1.5px] border-[#C8BDFB] p-6 shadow-[0_18px_46px_-16px_rgba(64,51,185,0.16)] flex items-center gap-5">
-              <div className="relative w-28 h-28 shrink-0 flex items-center justify-center">
-                <motion.div
-                  animate={prefersReducedMotion ? undefined : { rotate: 360 }}
-                  transition={prefersReducedMotion ? undefined : { duration: 36, ease: "linear", repeat: Infinity }}
-                  className="absolute inset-0 rounded-full border border-dashed border-[#8E82F2]"
-                />
-                <img
-                  src={badgeLogo}
-                  alt="TS Advertising official emblem"
-                  className="w-22 h-22 rounded-full object-contain border border-[#C8BDFB] bg-white p-1"
-                />
-              </div>
-              <div>
-                <p className="text-base font-extrabold text-[#1A1446]">TS Advertising</p>
-                <p className="text-xs font-semibold text-[#6254E8] mt-0.5">
-                  {settings?.tagline || "We Build Brands. We Create Digital Experiences."}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {["Creative", "Tech", "Growth"].map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-full bg-[#F5F2FF] border border-[#D8CEFC] text-[11px] font-bold text-[#4033B9]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            {settings?.tagline || "We Build Brands. We Create Digital Experiences."}
+          </motion.p>
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.62 }}
+            className="mt-8 grid grid-cols-2 sm:inline-flex items-center justify-center gap-3.5 max-w-[390px] sm:max-w-none mx-auto"
+          >
+            <Link
+              to="/get-a-quote"
+              className="inline-flex items-center justify-center gap-2 px-5 sm:px-8 py-4 rounded-full bg-white text-[#4033B9] text-sm sm:text-base font-bold shadow-[0_14px_30px_-8px_rgba(20,10,70,0.45)] hover:bg-[#F5F3FF] transition whitespace-nowrap"
+            >
+              Start a Project <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+            <Link
+              to="/services"
+              className="inline-flex items-center justify-center px-5 sm:px-8 py-4 rounded-full bg-white/16 backdrop-blur-md border-[1.5px] border-white/55 text-white text-sm sm:text-base font-bold hover:bg-white/25 hover:border-white transition whitespace-nowrap"
+            >
+              Explore Services
+            </Link>
           </motion.div>
         </div>
       </section>

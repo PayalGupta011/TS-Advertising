@@ -51,6 +51,51 @@
   font-family: "Playfair Display", Georgia, serif;
 }
 
+.about-hero-heading {
+  font-family: "Plus Jakarta Sans", "Outfit", sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.45rem, 5.2vw, 4.45rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.about-hero-accent {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.65rem, 5.8vw, 4.85rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #ede9fe 28%,
+    #ffffff 50%,
+    #ddd6fe 75%,
+    #ffffff 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ts-text-shimmer 5s linear infinite;
+}
+
+.about-hero-subtitle {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: clamp(1.05rem, 1.55vw, 1.35rem);
+  line-height: 1.55;
+}
+
+@keyframes ts-text-shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
 .ts-gradient-primary {
   background: linear-gradient(135deg, #6254E8 0%, #4033B9 100%);
 }
@@ -121,7 +166,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ts-marquee-track,
-  .ts-loader-bar {
+  .ts-loader-bar,
+  .about-hero-accent {
     animation: none;
   }
 }

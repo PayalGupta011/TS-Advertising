@@ -130,7 +130,7 @@ export function ProjectVisual({ project }) {
       onError={() => {
         if (fallbackLevel === 0) setFallbackLevel(1);
       }}
-      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+      className="w-full h-full object-cover transform-gpu [backface-visibility:hidden] [will-change:transform] group-hover:scale-105 transition-transform duration-500"
     />
   );
 }
@@ -150,15 +150,15 @@ export function ProjectCard({ project }) {
   const CatIcon = CATEGORY_PILL_ICON[project.category] || Sparkles;
 
   return (
-    <div className="group flex flex-col justify-between rounded-[26px] border-[1.5px] border-[#E6DFFA] hover:border-[#6D28D9] bg-white overflow-hidden shadow-[0_12px_34px_-16px_rgba(64,51,185,0.16)] hover:shadow-[0_22px_48px_-14px_rgba(109,40,217,0.3)] transition-all duration-300 hover:-translate-y-1.5 h-full">
+    <div className="group flex flex-col justify-between rounded-[26px] border-[1.5px] border-[#E6DFFA] hover:border-[#6D28D9] bg-white overflow-hidden transform-gpu [backface-visibility:hidden] shadow-[0_12px_34px_-16px_rgba(64,51,185,0.16)] hover:shadow-[0_22px_48px_-14px_rgba(109,40,217,0.3)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1.5 h-full">
       {/* Top Preview Image with Category Pill, Live Button & Curved Wave Bottom */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#F5F3FF]">
-        <Link to={`/portfolio/${project.slug}`} className="block w-full h-full">
+      <div className="relative isolate aspect-[16/10] overflow-hidden bg-white transform-gpu [backface-visibility:hidden]">
+        <Link to={`/portfolio/${project.slug}`} className="block w-full h-full overflow-hidden">
           <ProjectVisual project={project} />
         </Link>
 
-        <span className="pointer-events-none absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#E5DFFA] text-[11px] font-bold text-[#14102B] shadow-sm backdrop-blur-xs transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-[#6D28D9] group-hover:to-[#6254E8] group-hover:text-white group-hover:border-transparent">
-          <CatIcon className="w-3.5 h-3.5 text-[#6D28D9] group-hover:text-white transition-colors" />
+        <span className="pointer-events-none absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#E5DFFA] text-[11px] font-bold text-[#14102B] shadow-sm transition-colors duration-300 group-hover:bg-[#6D28D9] group-hover:text-white group-hover:border-[#6D28D9]">
+          <CatIcon className="w-3.5 h-3.5 text-[#6D28D9] group-hover:text-white transition-colors duration-300" />
           {project.category}
         </span>
 
@@ -168,17 +168,18 @@ export function ProjectCard({ project }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`Open ${project.title} live link`}
-            className="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-xl bg-white/95 border border-[#E5DFFA] text-[#14102B] hover:bg-[#6D28D9] hover:text-white hover:border-[#6D28D9] flex items-center justify-center shadow-sm backdrop-blur-xs transition"
+            className="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-xl bg-white/95 border border-[#E5DFFA] text-[#14102B] hover:bg-[#6D28D9] hover:text-white hover:border-[#6D28D9] flex items-center justify-center shadow-sm transition-colors"
           >
             <ExternalLink className="w-4 h-4" />
           </a>
         )}
 
-        {/* Flowing White + Purple Wave Mask Transition */}
+        {/* Flowing White + Purple Wave Mask Transition (extends past edges to avoid 1px subpixel seam) */}
         <svg
-          viewBox="0 0 400 36"
+          viewBox="0 0 400 40"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute -bottom-[1px] left-0 w-full h-8 z-10"
+          shapeRendering="geometricPrecision"
+          className="pointer-events-none absolute -bottom-[2px] -left-[2px] w-[calc(100%+4px)] h-9 z-10 transform-gpu"
         >
           <defs>
             <linearGradient id={`wave-glow-${project._id || project.slug}`} x1="0%" y1="0%" x2="100%" y2="0%">
@@ -188,17 +189,18 @@ export function ProjectCard({ project }) {
             </linearGradient>
           </defs>
           <path
-            d="M0,26 C85,4 165,32 255,18 C320,8 365,12 400,22 L400,36 L0,36 Z"
+            d="M-2,26 C85,4 165,32 255,18 C320,8 365,12 402,22 L402,44 L-2,44 Z"
             fill="#FFFFFF"
           />
           <path
-            d="M0,26 C85,4 165,32 255,18 C320,8 365,12 400,22"
+            d="M-2,26 C85,4 165,32 255,18 C320,8 365,12 402,22"
             fill="none"
             stroke={`url(#wave-glow-${project._id || project.slug})`}
             strokeWidth="2.4"
             strokeLinecap="round"
           />
         </svg>
+        <div className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-white z-20" />
       </div>
 
       {/* Card Body */}
@@ -404,11 +406,11 @@ export function TestimonialCard({ testimonial }) {
 
       <div className="relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F7F4FF] border border-[#E5DFFA]">
+          <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A]">
             {Array.from({ length: rating }).map((_, i) => (
-              <Star key={i} className="w-3.5 h-3.5 fill-[#6D28D9] text-[#6D28D9]" />
+              <Star key={i} className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
             ))}
-            <span className="ml-1 text-[11px] font-extrabold text-[#4033B9]">
+            <span className="ml-1 text-[11px] font-extrabold text-[#B45309]">
               {rating}.0
             </span>
           </div>

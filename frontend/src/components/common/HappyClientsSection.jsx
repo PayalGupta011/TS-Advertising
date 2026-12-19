@@ -178,7 +178,7 @@ export default function HappyClientsSection({ className = "bg-white" }) {
                       >
                         <Star
                           className={`w-5 h-5 ${
-                            active ? "fill-[#6254E8] text-[#6254E8]" : "text-[#C8BDFB]"
+                            active ? "fill-[#F59E0B] text-[#F59E0B]" : "text-[#FDE68A]"
                           }`}
                         />
                       </button>
@@ -308,7 +308,7 @@ export default function HappyClientsSection({ className = "bg-white" }) {
           <div className="rounded-[26px] border-[1.5px] border-dashed border-[#C8BDFB] bg-[#FAF8FF] p-8 sm:p-10 text-center max-w-2xl mx-auto">
             <div className="flex justify-center gap-1 mb-3">
               {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} className="w-5 h-5 fill-[#6254E8] text-[#6254E8]" />
+                <Star key={s} className="w-5 h-5 fill-[#F59E0B] text-[#F59E0B]" />
               ))}
             </div>
             <h3 className="text-xl font-extrabold text-[#1E1B3A]">

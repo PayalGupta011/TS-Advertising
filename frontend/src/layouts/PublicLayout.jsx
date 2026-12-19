@@ -2,7 +2,6 @@ import { Outlet } from "react-router-dom";
 import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 import WhatsAppFloat from "../components/common/WhatsAppFloat";
-import WelcomePopupModal from "../components/common/WelcomePopupModal";
 
 export default function PublicLayout() {
   return (
@@ -13,7 +12,6 @@ export default function PublicLayout() {
       </main>
       <Footer />
       <WhatsAppFloat />
-      <WelcomePopupModal />
     </div>
   );
 }

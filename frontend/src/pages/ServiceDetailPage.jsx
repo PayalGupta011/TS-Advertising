@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
   Zap,
   Compass,
   Target,
@@ -16,8 +15,18 @@ import api from "../services/api";
 import { useSite } from "../context/SiteContext";
 import SeoHead from "../components/common/SeoHead";
 import { ServiceIcon, ProjectCard } from "../components/common/Cards";
+import ServiceHeroVisual from "../components/services/ServiceHeroVisual";
 import FaqAccordion from "../components/common/FaqAccordion";
 import { ErrorBanner } from "../components/common/StateViews";
+
+const splitTitleAccent = (title = "") => {
+  const words = String(title || "").trim().split(/\s+/);
+  if (words.length <= 1) return { lead: title, accent: "" };
+  return {
+    lead: words.slice(0, -1).join(" "),
+    accent: words[words.length - 1],
+  };
+};
 
 const STEP_ICONS = [Compass, Layers, Target, Rocket];
 
@@ -85,6 +94,7 @@ export default function ServiceDetailPage() {
   }
 
   const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 4);
+  const { lead: titleLead, accent: titleAccent } = splitTitleAccent(service.title);
 
   return (
     <>
@@ -94,98 +104,129 @@ export default function ServiceDetailPage() {
         canonicalPath={`/services/${service.slug}`}
       />
 
-      {/* Editorial Split Hero */}
-      <section className="bg-gradient-to-br from-white via-[#FCFAFF] to-[#F3EEFF] py-10 sm:py-14 border-b border-[#E8E5F8]">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
+      {/* Editorial Split Hero with Seamless Floating Service Artwork */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#F8F5FF] via-white to-[#F7F5FF] py-12 sm:py-16 lg:py-20 border-b border-[#E4DDFB]">
+        {/* Subtle Ambient Glow Orbs */}
+        <motion.div
+          animate={prefersReducedMotion ? undefined : { y: [0, -10, 0], x: [0, 8, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#6254E8]/10 blur-3xl"
+        />
+        <motion.div
+          animate={prefersReducedMotion ? undefined : { y: [0, 12, 0], x: [0, -10, 0] }}
+          transition={{ duration: 9.5, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-[#7C3AED]/10 blur-3xl"
+        />
+
+        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12">
           <Link
             to="/services"
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#DCD2FF] text-xs font-bold uppercase tracking-wider text-[#4033B9] hover:border-[#6D28D9] hover:text-[#6D28D9] transition mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#DCD2FF] text-xs font-bold uppercase tracking-wider text-[#4033B9] hover:border-[#6D28D9] hover:text-[#6D28D9] transition mb-7 shadow-xs"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> All Services
           </Link>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <motion.div
+              key={`hero-left-${service.slug}`}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="lg:col-span-7"
+              className="lg:col-span-6"
             >
-              <div className="inline-flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] text-white flex items-center justify-center shadow-[0_10px_22px_-6px_rgba(109,40,217,0.45)]">
+              <div className="inline-flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#6254E8] to-[#4033B9] text-white flex items-center justify-center shadow-[0_10px_22px_-6px_rgba(98,84,232,0.45)]">
                   <ServiceIcon name={service.icon} className="w-6 h-6" />
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-white border border-[#DCD2FF] text-xs font-bold text-[#5B21B6]">
+                <span className="px-4 py-1.5 rounded-full bg-white border border-[#DCD2FF] text-xs font-bold text-[#4033B9] shadow-xs">
                   {service.category}
                 </span>
               </div>
 
-              <h1 className="font-editorial text-3xl sm:text-5xl font-bold text-[#14102B] leading-[1.12] tracking-[-0.01em]">
-                {service.title}
+              <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#14102B] leading-[1.1] tracking-[-0.02em]">
+                {titleLead && (
+                  <motion.span
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: 0.05 }}
+                    className="inline-block mr-[0.26em]"
+                  >
+                    {titleLead}
+                  </motion.span>
+                )}
+                {titleAccent && (
+                  <motion.span
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.14 }}
+                    className="relative inline-block pb-2.5"
+                  >
+                    <span className="italic font-extrabold bg-gradient-to-r from-[#6D28D9] via-[#6254E8] to-[#4033B9] bg-clip-text text-transparent pr-1">
+                      {titleAccent}
+                    </span>
+                    <svg
+                      viewBox="0 0 220 14"
+                      className="absolute left-0 bottom-0 w-full h-2.5 pointer-events-none"
+                      fill="none"
+                      preserveAspectRatio="none"
+                    >
+                      <motion.path
+                        d="M3 10C62 3 152 3 217 8"
+                        stroke="#6254E8"
+                        strokeWidth="3.4"
+                        strokeLinecap="round"
+                        initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{ duration: 0.75, delay: 0.3, ease: "easeOut" }}
+                      />
+                    </svg>
+                  </motion.span>
+                )}
               </h1>
-              <p className="mt-4 text-sm sm:text-base text-[#4A4668] max-w-xl leading-relaxed border-l-[3px] border-[#6D28D9] pl-4">
+
+              <p className="mt-5 text-sm sm:text-base lg:text-[17px] text-[#4A4668] max-w-xl leading-relaxed border-l-[3px] border-[#6254E8] pl-4">
                 {service.tagline || service.shortDescription}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              {service.subServices?.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {service.subServices.map((sub) => (
+                    <span
+                      key={sub}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#DFD6FE] text-xs font-bold text-[#1E1B3A] shadow-xs"
+                    >
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#6254E8] shrink-0" />
+                      {sub}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-7 grid grid-cols-2 sm:inline-flex items-center gap-3 max-w-[380px] sm:max-w-none">
                 <Link
                   to={`/get-a-quote?service=${encodeURIComponent(service.title)}`}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#6254E8] to-[#5B21B6] text-white text-sm font-bold shadow-[0_12px_26px_-6px_rgba(98,84,232,0.45)] hover:opacity-95 transition"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#6254E8] to-[#4033B9] text-white text-xs sm:text-sm font-bold shadow-[0_12px_26px_-6px_rgba(98,84,232,0.45)] hover:opacity-95 transition whitespace-nowrap"
                 >
-                  Get a Quote <ArrowRight className="w-4 h-4" />
+                  Get a Quote <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border-[1.5px] border-[#C8BDFB] text-[#14102B] text-sm font-bold hover:border-[#6D28D9] hover:text-[#6D28D9] transition"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 rounded-full bg-white border-[1.5px] border-[#C8BDFB] text-[#14102B] text-xs sm:text-sm font-bold hover:border-[#6254E8] hover:text-[#6254E8] transition whitespace-nowrap"
                 >
                   Contact Team
                 </Link>
               </div>
             </motion.div>
 
-            {service.subServices?.length > 0 && (
-              <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.45, delay: 0.08 }}
-                className="lg:col-span-5"
-              >
-                <div className="relative rounded-[28px] bg-white border-[1.5px] border-[#DFD6FE] p-6 sm:p-7 shadow-[0_18px_44px_-16px_rgba(98,84,232,0.2)] overflow-hidden">
-                  <svg
-                    viewBox="0 0 200 100"
-                    className="pointer-events-none absolute top-0 right-0 w-36 h-24 opacity-80"
-                    fill="none"
-                    preserveAspectRatio="none"
-                  >
-                    <path d="M25,0 C75,38 130,12 200,66 L200,0 Z" fill="#F2ECFF" />
-                  </svg>
-
-                  <div className="relative z-10 flex items-center gap-2 mb-4">
-                    <span className="w-7 h-7 rounded-xl bg-[#F3EEFF] text-[#6D28D9] flex items-center justify-center">
-                      <Sparkles className="w-4 h-4" />
-                    </span>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#4033B9]">
-                      What&apos;s Included
-                    </p>
-                  </div>
-
-                  <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {service.subServices.map((sub, idx) => (
-                      <motion.div
-                        key={sub}
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: 0.1 + idx * 0.05 }}
-                        className="flex items-center gap-2.5 p-3 rounded-2xl bg-[#FAF8FF] border border-[#E5DFFA] hover:border-[#6D28D9] text-xs font-bold text-[#14102B] transition"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#6D28D9] shrink-0" />
-                        <span>{sub}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            )}
+            <motion.div
+              key={`hero-right-${service.slug}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="lg:col-span-6"
+            >
+              <ServiceHeroVisual service={service} />
+            </motion.div>
           </div>
         </div>
       </section>
