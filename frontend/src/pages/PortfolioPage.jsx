@@ -101,14 +101,6 @@ export default function PortfolioPage() {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) return undefined;
-    const timer = setInterval(() => {
-      setHeroWordIdx((prev) => (prev + 1) % HERO_ROTATING_WORDS.length);
-    }, 2600);
-    return () => clearInterval(timer);
-  }, [prefersReducedMotion]);
-
-  useEffect(() => {
     let active = true;
     const params = new URLSearchParams({ page: "1", limit: "30" });
     if (category !== "All") params.set("category", category);
@@ -149,167 +141,184 @@ export default function PortfolioPage() {
         canonicalPath="/portfolio"
       />
 
-      {/* Translucent Purple-Tinted Showcase Hero with Kinetic Typography */}
-      <section className="relative overflow-hidden border-b border-[#DCD2FF] min-h-[540px] sm:min-h-[600px] lg:min-h-[calc(100vh-82px)] flex items-center py-16 sm:py-20 lg:py-24 bg-[#4033B9]">
-        {/* Crisp Showcase Desk Studio Photo */}
-        <motion.img
-          src={portfolioHeroBg}
-          alt="TS Advertising creative design and development showcase studio"
-          initial={prefersReducedMotion ? false : { scale: 1.06, opacity: 0.85 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.0, ease: "easeOut" }}
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-[center_62%]"
-        />
-
-        {/* Transparent Royal-Purple Brand Tint */}
+      {/* Split Editorial Portfolio Showcase Hero */}
+      <section className="relative overflow-hidden border-b border-[#E8E5F8] bg-gradient-to-br from-white via-[#FDFCFF] to-[#F3EEFF] pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-18 lg:pb-10">
+        {/* Subtle dot grid & ambient purple aura */}
         <div
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-0 opacity-[0.35]"
           style={{
-            background:
-              "linear-gradient(135deg, rgba(64, 51, 185, 0.66) 0%, rgba(98, 84, 232, 0.48) 50%, rgba(75, 57, 207, 0.64) 100%)",
+            backgroundImage: "radial-gradient(#C4B5FD 1px, transparent 1px)",
+            backgroundSize: "26px 26px",
           }}
         />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(44, 31, 148, 0.42) 0%, rgba(44, 31, 148, 0.14) 70%, transparent 100%)",
-          }}
-        />
+        <div className="pointer-events-none absolute -top-28 -right-20 w-[400px] h-[400px] rounded-full bg-[#DDD6FE]/45 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 w-[340px] h-[340px] rounded-full bg-[#E9E5FF]/60 blur-3xl" />
 
-        {/* Subtle Floating Geometric Ring Accents */}
-        <motion.div
-          animate={prefersReducedMotion ? undefined : { y: [0, -10, 0], rotate: [0, 8, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full border border-white/15 bg-white/[0.04]"
-        />
-        <motion.div
-          animate={prefersReducedMotion ? undefined : { y: [0, 12, 0], rotate: [0, -8, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -bottom-28 -right-24 w-80 h-80 rounded-full border border-white/15 bg-white/[0.04]"
-        />
-
-        <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 text-center">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/18 backdrop-blur-md border border-white/35 shadow-[0_10px_24px_-10px_rgba(20,10,70,0.4)] mb-5"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#E9E5FF]" />
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-white">
-              Portfolio Showcase
-            </span>
-          </motion.div>
-
-          <h1 className="about-hero-heading text-white drop-shadow-[0_6px_26px_rgba(18,8,58,0.42)]">
-            <motion.span
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, y: 26, filter: "blur(8px)" }
-              }
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-block mr-[0.28em]"
-            >
-              Crafted
-            </motion.span>
-            <motion.span
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, y: 28, filter: "blur(10px)" }
-              }
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-block relative pb-4"
-            >
-              <span className="about-hero-accent inline-block pr-1.5">
-                Work &amp; Projects
-              </span>
-              <svg
-                viewBox="0 0 320 18"
-                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[92%] sm:w-full h-3.5 pointer-events-none"
-                fill="none"
-                preserveAspectRatio="none"
+        <div className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy & Search */}
+            <div className="lg:col-span-7">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#DFD5FE] shadow-[0_8px_20px_-12px_rgba(98,84,232,0.3)] mb-6"
               >
-                <defs>
-                  <linearGradient id="portfolio-swoosh-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#E9E5FF" />
-                    <stop offset="55%" stopColor="#FFFFFF" />
-                    <stop offset="100%" stopColor="#C4B5FD" />
-                  </linearGradient>
-                </defs>
-                <motion.path
-                  d="M4 12C90 3 224 3 316 10"
-                  stroke="url(#portfolio-swoosh-grad)"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.85, delay: 0.45, ease: "easeOut" }}
-                />
-              </svg>
-            </motion.span>
-          </h1>
+                <Sparkles className="w-3.5 h-3.5 text-[#6D28D9]" />
+                <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#4033B9]">
+                  Portfolio Showcase
+                </span>
+              </motion.div>
 
-          {/* Kinetic Rotating Specialty Line */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.36 }}
-            className="mt-5 flex flex-wrap items-center justify-center gap-2.5 text-base sm:text-lg lg:text-xl font-medium text-[#F5F3FF]"
-          >
-            <span className="opacity-90">Delivering</span>
-            <span className="relative inline-flex items-center justify-center min-w-[235px] sm:min-w-[270px] h-9 overflow-hidden rounded-full bg-white/16 backdrop-blur-md border border-white/35 px-4">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={HERO_ROTATING_WORDS[heroWordIdx]}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
-                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-bold text-white whitespace-nowrap text-sm sm:text-base"
+              <motion.h1
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.08 }}
+                className="text-[34px] sm:text-[48px] lg:text-[52px] xl:text-[56px] font-extrabold text-[#120D2D] leading-[1.1] tracking-[-0.028em]"
+              >
+                Crafted{" "}
+                <span className="relative inline-block pb-2.5 pr-1">
+                  <span className="font-editorial italic font-extrabold bg-gradient-to-r from-[#6D28D9] via-[#6254E8] to-[#5B21B6] bg-clip-text text-transparent">
+                    Work &amp; Projects
+                  </span>
+                  <svg
+                    viewBox="0 0 320 18"
+                    className="absolute left-0 bottom-0 w-full h-3.5 pointer-events-none"
+                    fill="none"
+                    preserveAspectRatio="none"
+                  >
+                    <defs>
+                      <linearGradient id="portfolio-swoosh-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#6D28D9" />
+                        <stop offset="70%" stopColor="#6254E8" />
+                        <stop offset="100%" stopColor="#B8A9FA" />
+                      </linearGradient>
+                    </defs>
+                    <motion.path
+                      d="M4 13C88 3 212 2 316 11"
+                      stroke="url(#portfolio-swoosh-grad)"
+                      strokeWidth="4.2"
+                      strokeLinecap="round"
+                      initial={prefersReducedMotion ? false : { pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 1 }}
+                      transition={{ duration: 0.85, delay: 0.35, ease: "easeOut" }}
+                    />
+                  </svg>
+                </span>
+              </motion.h1>
+
+              {/* High-Contrast Kinetic Rotating Specialty Line */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.22 }}
+                className="mt-5 flex flex-wrap items-center gap-2.5 text-[15px] sm:text-lg font-semibold text-[#2A254F]"
+              >
+                <span>Delivering</span>
+                <span className="relative inline-flex items-center justify-center min-w-[235px] sm:min-w-[270px] h-9 overflow-hidden rounded-full bg-[#EFEAFF] border border-[#D8CEFC] px-4 shadow-xs">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={HERO_ROTATING_WORDS[heroWordIdx]}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+                      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                      className="font-extrabold text-[#5B21B6] whitespace-nowrap text-xs sm:text-[15px]"
+                    >
+                      {HERO_ROTATING_WORDS[heroWordIdx]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </motion.div>
+
+              {/* Crisp Elevated Search Form */}
+              <motion.form
+                onSubmit={handleSearchSubmit}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.32 }}
+                className="mt-7 max-w-xl flex gap-2.5"
+              >
+                <div className="flex-1 flex items-center gap-2.5 px-4 py-3 rounded-full bg-white border-[1.5px] border-[#DFD5FE] shadow-[0_10px_28px_-14px_rgba(98,84,232,0.28)] focus-within:border-[#6D28D9] transition-colors">
+                  <Search className="w-4 h-4 text-[#6D28D9] shrink-0" />
+                  <input
+                    type="text"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search projects, clients, or tech..."
+                    className="w-full text-sm text-[#1E1B3A] placeholder:text-[#706B8E] outline-none bg-transparent min-w-0"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="px-6 sm:px-7 py-3 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#6254E8] to-[#5B21B6] text-white text-sm font-bold cursor-pointer shadow-[0_12px_26px_-8px_rgba(98,84,232,0.45)] hover:opacity-95 transition shrink-0"
                 >
-                  {HERO_ROTATING_WORDS[heroWordIdx]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </motion.div>
-
-          {/* Elevated Glass Search Form */}
-          <motion.form
-            onSubmit={handleSearchSubmit}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.45 }}
-            className="mt-7 max-w-lg mx-auto flex gap-2"
-          >
-            <div className="flex-1 flex items-center gap-2.5 px-4 py-3 rounded-full bg-white/95 backdrop-blur-md border border-white/70 shadow-[0_18px_40px_-10px_rgba(20,10,70,0.42)] focus-within:ring-2 focus-within:ring-white/70">
-              <Search className="w-4 h-4 text-[#6254E8] shrink-0" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search projects, clients, or tech..."
-                className="w-full text-sm text-[#1E1B3A] placeholder:text-[#706B8E] outline-none bg-transparent min-w-0"
-              />
+                  Search
+                </button>
+              </motion.form>
             </div>
-            <button
-              type="submit"
-              className="px-6 sm:px-7 py-3 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#6254E8] to-[#4033B9] border border-white/35 text-white text-sm font-bold cursor-pointer shadow-[0_14px_30px_-8px_rgba(20,10,70,0.48)] hover:brightness-110 transition shrink-0"
-            >
-              Search
-            </button>
-          </motion.form>
 
-          {/* Animated Category Filter Pills */}
+            {/* Right Framed Portfolio Showcase */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: "easeOut" }}
+              className="lg:col-span-5 relative"
+            >
+              <div className="pointer-events-none hidden sm:block absolute -inset-2.5 rounded-[34px] bg-gradient-to-br from-[#6D28D9]/18 via-[#A78BFA]/15 to-transparent -rotate-2" />
+
+              <div className="relative rounded-[30px] p-2 bg-white border-[1.5px] border-[#E0D6FE] shadow-[0_24px_60px_-20px_rgba(64,51,185,0.28)]">
+                <div className="relative aspect-[4/3] lg:aspect-[5/4] rounded-[24px] overflow-hidden bg-[#F5F3FF]">
+                  <img
+                    src={portfolioHeroBg}
+                    alt="TS Advertising creative design and development showcase studio"
+                    className="w-full h-full object-cover object-center"
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#14102B]/35 to-transparent" />
+                </div>
+              </div>
+
+              {/* Floating Top-Right Status Badge */}
+              <motion.div
+                animate={prefersReducedMotion ? undefined : { y: [0, -6, 0] }}
+                transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
+                className="hidden sm:flex absolute -top-4 -right-3 z-20 items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-[#E0D6FE] shadow-[0_14px_30px_-10px_rgba(64,51,185,0.28)]"
+              >
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-xs font-extrabold text-[#14102B]">
+                  Live Showcase
+                </span>
+              </motion.div>
+
+              {/* Floating Bottom-Left Project Summary Badge */}
+              <motion.div
+                animate={prefersReducedMotion ? undefined : { y: [0, 6, 0] }}
+                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
+                className="relative sm:absolute sm:-bottom-5 sm:-left-5 z-20 mt-4 sm:mt-0 inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-[#E0D6FE] shadow-[0_16px_34px_-12px_rgba(64,51,185,0.3)]"
+              >
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#5B21B6] text-white flex items-center justify-center shrink-0">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-extrabold text-[#14102B] leading-tight">
+                    {marqueeProjects.length > 0
+                      ? `${marqueeProjects.length}+ Projects`
+                      : "Featured Work"}
+                  </p>
+                  <p className="text-[11px] font-semibold text-[#6254E8] mt-0.5">
+                    Web • App • Branding
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Crisp Category Filter Pills Row */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.54 }}
-            className="mt-6 flex flex-nowrap sm:flex-wrap items-center sm:justify-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar py-2 px-1"
+            transition={{ duration: 0.45, delay: 0.4 }}
+            className="mt-10 sm:mt-12 pt-6 border-t border-[#E6DFFA] flex flex-nowrap sm:flex-wrap items-center sm:justify-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar pb-1"
           >
             {CATEGORIES.map((cat) => {
               const isActive = category === cat.value;
@@ -323,15 +332,15 @@ export default function PortfolioPage() {
                   }}
                   className={`relative shrink-0 px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold transition cursor-pointer ${
                     isActive
-                      ? "text-[#4033B9]"
-                      : "bg-white/14 backdrop-blur-md border border-white/30 text-white hover:bg-white/24 hover:border-white/55"
+                      ? "text-white"
+                      : "bg-white border border-[#DFD5FE] text-[#2A254F] hover:border-[#6D28D9] hover:text-[#6D28D9] shadow-xs"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="portfolioActiveCatPill"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-white shadow-[0_10px_24px_-6px_rgba(20,10,70,0.45)]"
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-[#6D28D9] via-[#6254E8] to-[#5B21B6] shadow-[0_8px_20px_-6px_rgba(98,84,232,0.5)]"
                     />
                   )}
                   <span className="relative z-10">{cat.label}</span>

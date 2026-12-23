@@ -22,6 +22,18 @@ const enquiryValidator = [
     .isLength({ min: 10, max: 5000 })
     .withMessage("Project description must be at least 10 characters"),
   body("type").optional().isIn(["contact", "quote", "estimator"]),
+  body("phone")
+    .if(body("type").equals("quote"))
+    .trim()
+    .notEmpty()
+    .withMessage("Phone / WhatsApp number is required")
+    .custom((val) => val.replace(/[^0-9]/g, "").length >= 10)
+    .withMessage("Please enter a valid 10-digit phone number"),
+  body("company")
+    .if(body("type").equals("quote"))
+    .trim()
+    .isLength({ min: 2, max: 120 })
+    .withMessage("Company / brand name is required"),
 ];
 
 const newsletterValidator = [

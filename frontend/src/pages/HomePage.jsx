@@ -18,6 +18,7 @@ import { useSite } from "../context/SiteContext";
 import api from "../services/api";
 import SeoHead from "../components/common/SeoHead";
 import HeroShowcase from "../components/home/HeroShowcase";
+import ServicesMarquee from "../components/home/ServicesMarquee";
 import ServicesHubSection from "../components/home/ServicesHubSection";
 import MarqueeStrip from "../components/common/MarqueeStrip";
 import ClientCarousel from "../components/common/ClientCarousel";
@@ -40,7 +41,7 @@ export default function HomePage() {
         const [projRes, clientRes, teamRes] = await Promise.all([
           api.get("/projects?limit=3"),
           api.get("/clients?limit=30"),
-          api.get("/team?limit=6"),
+          api.get("/team?limit=12"),
         ]);
         if (!active) return;
         setProjects(projRes.data.data || []);
@@ -210,6 +211,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Infinite Services Marquee */}
+      <ServicesMarquee services={services} />
 
       {/* Who We Are + Our Core Services Section */}
       <section className="overflow-hidden py-14 sm:py-22 bg-white border-b border-[#EDE8FB]">
@@ -493,7 +497,7 @@ export default function HomePage() {
                 Our Team
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E1B3A]">
-                {team.length > 0 ? "Meet the People Behind TS Advertising" : "Our Studio Teams"}
+                Meet the People Behind TS Advertising
               </h2>
             </div>
             <Link

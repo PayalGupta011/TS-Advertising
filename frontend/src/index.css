@@ -139,6 +139,10 @@
   will-change: transform;
 }
 
+.ts-marquee-services {
+  animation-duration: 28s;
+}
+
 .ts-marquee-wrapper:hover .ts-marquee-track {
   animation-play-state: paused;
 }

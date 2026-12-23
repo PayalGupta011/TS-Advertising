@@ -34,6 +34,17 @@ ts-advertising/
 
 ## Local Setup
 
+### Quick Start (Frontend + Backend Together)
+Run from the project root (`ts-advertising/`):
+```bash
+npm run dev            # Starts Backend (http://localhost:5000) & Frontend (http://localhost:5173) together
+```
+Other handy root commands:
+- `npm run install:all` — Installs dependencies for both `backend/` and `frontend/`
+- `npm run seed` — Runs `backend` database seed script
+- `npm run build` — Builds the `frontend` production bundle
+- `npm start` — Runs Backend (`npm start`) & Frontend preview (`npm run preview`) together
+
 ### 1. Backend
 ```bash
 cd backend

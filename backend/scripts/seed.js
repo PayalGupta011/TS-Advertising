@@ -7,6 +7,7 @@ const User = require("../models/User");
 const Service = require("../models/Service");
 const Blog = require("../models/Blog");
 const Setting = require("../models/Setting");
+const TeamMember = require("../models/TeamMember");
 
 const SERVICES_DATA = [
   {
@@ -501,7 +502,7 @@ const DEFAULT_SETTINGS = {
   contactEmail: "hello@tsadvertising.in",
   contactPhone: "+91 8815800927",
   whatsappNumber: "918815800927",
-  address: "[Editable Placeholder] Add office city/address in Admin General Settings",
+  address: "Balaghat, Front of Excellence Ground, 481001",
   socialLinks: {
     instagram: "https://www.instagram.com/tsadvertising.in/",
     facebook: "",
@@ -509,6 +510,100 @@ const DEFAULT_SETTINGS = {
     youtube: "",
   },
 };
+
+const TEAM_DATA = [
+  {
+    name: "Sanket Rahangdale",
+    role: "Founder & Creative Director",
+    department: "Leadership & Strategy",
+    bio: "Brand vision, strategy & creative leadership.",
+    photo: "/team/member-1.jpg",
+    socialLinks: {
+      instagram: "https://www.instagram.com/tsadvertising.in/",
+      linkedin: "",
+    },
+    order: 1,
+    isActive: true,
+  },
+  {
+    name: "Chandu Bopche",
+    role: "Full-Stack Developer",
+    department: "Web & App Tech",
+    bio: "Web platforms, APIs & scalable tech.",
+    photo: "/team/member-3.jpg",
+    socialLinks: {
+      instagram: "https://www.instagram.com/tsadvertising.in/",
+      linkedin: "",
+    },
+    order: 2,
+    isActive: true,
+  },
+  {
+    name: "Payal Gupta",
+    role: "Growth & Client Strategy",
+    department: "Growth & Strategy",
+    bio: "Client success, growth planning & campaigns.",
+    photo: "/team/member-4.jpg",
+    socialLinks: {
+      instagram: "https://www.instagram.com/tsadvertising.in/",
+      linkedin: "",
+    },
+    order: 3,
+    isActive: true,
+  },
+  {
+    name: "Mohit Awasare",
+    role: "UI/UX & Brand Designer",
+    department: "Creative & Design",
+    bio: "Clean visual identities & modern interfaces.",
+    photo: "",
+    socialLinks: {
+      instagram: "https://www.instagram.com/tsadvertising.in/",
+      linkedin: "",
+    },
+    order: 4,
+    isActive: true,
+  },
+  {
+    name: "Mohit Bhandarkar",
+    role: "Digital Marketing Lead",
+    department: "Growth & Performance",
+    bio: "Performance campaigns, SEO & lead funnels.",
+    photo: "",
+    socialLinks: {
+      instagram: "https://www.instagram.com/tsadvertising.in/",
+      linkedin: "",
+    },
+    order: 5,
+    isActive: true,
+  },
+  {
+    name: "Aman Virurkar",
+    role: "Video Editor & Motion",
+    department: "Media & Reels",
+    bio: "Scroll-stopping reels, promos & brand films.",
+    photo: "",
+    socialLinks: {
+      instagram: "https://www.instagram.com/tsadvertising.in/",
+      linkedin: "",
+    },
+    order: 6,
+    isActive: true,
+  },
+  {
+    name: "Mousam Bamhure",
+    role: "Social Media Manager",
+    department: "Creative & Social",
+    bio: "Content calendars, storytelling & engagement.",
+    photo: "",
+    socialLinks: {
+      instagram: "https://www.instagram.com/tsadvertising.in/",
+      linkedin: "",
+    },
+    order: 7,
+    isActive: true,
+  },
+];
 
 const runSeed = async () => {
   await connectDB();
@@ -543,6 +638,15 @@ const runSeed = async () => {
 
   await Setting.findOneAndUpdate({ key: "global" }, { $setOnInsert: DEFAULT_SETTINGS }, { upsert: true, new: true });
   console.log("Ensured global website settings exist");
+
+  for (const member of TEAM_DATA) {
+    await TeamMember.findOneAndUpdate(
+      { name: member.name },
+      { $setOnInsert: member },
+      { upsert: true, new: true }
+    );
+  }
+  console.log(`Ensured ${TEAM_DATA.length} team members exist`);
 
   await mongoose.disconnect();
   console.log("Seed completed successfully.");

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, ArrowRight, Loader2 } from "lucide-react";
+import { Mail, MapPin, ArrowRight, Loader2 } from "lucide-react";
 import { FaInstagram, FaFacebookF, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import horizontalLogo from "../../assets/ts-logo-horizontal-transparent.png";
 import badgeLogo from "../../assets/ts-logo-badge.png";
@@ -73,6 +73,14 @@ export default function Footer() {
             </p>
             <p className="text-xs sm:text-sm text-[#4033B9]/80 leading-relaxed max-w-sm font-medium">
               Full-service digital marketing, creative design, and IT solutions agency helping brands build trust and grow online.
+            </p>
+            <p className="inline-flex items-start gap-2 text-xs font-semibold text-[#4033B9]/85">
+              <MapPin className="w-3.5 h-3.5 text-[#6D28D9] shrink-0 mt-0.5" />
+              <span>
+                {settings?.address && !settings.address.toLowerCase().includes("add office city")
+                  ? settings.address.replace(/^\[Editable Placeholder\]\s*/i, "").trim()
+                  : "Balaghat, Front of Excellence Ground, 481001"}
+              </span>
             </p>
 
             <div className="hidden lg:flex items-center gap-2.5">
