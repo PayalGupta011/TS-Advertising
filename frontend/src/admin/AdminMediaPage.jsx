@@ -87,7 +87,7 @@ export default function AdminMediaPage() {
           <p className="text-sm text-[#4A4668] mt-1">
             Storage mode:{" "}
             <span className="font-bold text-[#6254E8]">
-              {cloudinaryEnabled ? "Cloudinary CDN" : "Local /uploads (set CLOUDINARY_* env vars for CDN)"}
+              {cloudinaryEnabled ? "Cloudinary CDN" : "MongoDB Persistent Storage"}
             </span>
           </p>
         </div>

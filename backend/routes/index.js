@@ -94,6 +94,7 @@ router.get("/settings", settingController.getSettings);
 router.put("/settings", protect, settingController.updateSettings);
 
 // Media Upload & Management
+router.get("/media/file/:id", mediaController.getMediaFile);
 router.get("/media", protect, mediaController.listMedia);
 router.post("/media/upload", protect, upload.single("image"), mediaController.uploadMedia);
 router.delete("/media/:id", protect, mediaController.deleteMedia);

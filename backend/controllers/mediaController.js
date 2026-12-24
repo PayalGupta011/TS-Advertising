@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const MediaAsset = require("../models/MediaAsset");
 const { uploadImageBuffer, deleteUploadedAsset, isCloudinaryConfigured } = require("../config/cloudinary");
 const { asyncHandler, sendSuccess, AppError } = require("../utils/apiResponse");
@@ -8,26 +9,67 @@ const uploadMedia = asyncHandler(async (req, res) => {
   }
 
   const folder = req.body.folder || "ts-advertising";
-  const result = await uploadImageBuffer(req.file, folder);
 
-  const asset = await MediaAsset.create({
+  if (isCloudinaryConfigured) {
+    const result = await uploadImageBuffer(req.file, folder);
+    const asset = await MediaAsset.create({
+      filename: req.file.originalname,
+      url: result.url,
+      publicId: result.publicId,
+      provider: result.provider,
+      folder,
+      mimeType: req.file.mimetype,
+      bytes: result.bytes || req.file.size,
+      altText: req.body.altText || req.file.originalname,
+    });
+
+    return sendSuccess(res, {
+      status: 201,
+      message: "Image uploaded to Cloudinary",
+      data: asset,
+    });
+  }
+
+  // Persistent MongoDB storage fallback (works reliably across localhost, Render & Vercel)
+  const asset = new MediaAsset({
     filename: req.file.originalname,
-    url: result.url,
-    publicId: result.publicId,
-    provider: result.provider,
+    url: "pending",
+    publicId: `mongo-${Date.now()}-${Math.round(Math.random() * 1e6)}`,
+    provider: "mongodb",
     folder,
     mimeType: req.file.mimetype,
-    bytes: result.bytes || req.file.size,
+    bytes: req.file.size,
     altText: req.body.altText || req.file.originalname,
+    data: req.file.buffer,
   });
+  asset.url = `/api/media/file/${asset._id}`;
+  await asset.save();
+
+  const safeAsset = asset.toObject();
+  delete safeAsset.data;
 
   return sendSuccess(res, {
     status: 201,
-    message: isCloudinaryConfigured
-      ? "Image uploaded to Cloudinary"
-      : "Image uploaded to local storage (configure Cloudinary env vars for cloud CDN)",
-    data: asset,
+    message: "Image uploaded and saved permanently",
+    data: safeAsset,
   });
+});
+
+const getMediaFile = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(id)) {
+    throw new AppError("Invalid media asset ID", 400);
+  }
+
+  const asset = await MediaAsset.findById(id).select("+data mimeType filename provider");
+  if (!asset || !asset.data) {
+    throw new AppError("Image not found", 404);
+  }
+
+  res.setHeader("Content-Type", asset.mimeType || "image/jpeg");
+  res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+  res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+  return res.end(asset.data);
 });
 
 const listMedia = asyncHandler(async (req, res) => {
@@ -51,10 +93,12 @@ const deleteMedia = asyncHandler(async (req, res) => {
   const asset = await MediaAsset.findById(req.params.id);
   if (!asset) throw new AppError("Media asset not found", 404);
 
-  await deleteUploadedAsset(asset.publicId, asset.provider);
+  if (asset.provider !== "mongodb") {
+    await deleteUploadedAsset(asset.publicId, asset.provider);
+  }
   await asset.deleteOne();
 
   return sendSuccess(res, { message: "Media asset deleted" });
 });
 
-module.exports = { uploadMedia, listMedia, deleteMedia };
+module.exports = { uploadMedia, getMediaFile, listMedia, deleteMedia };
