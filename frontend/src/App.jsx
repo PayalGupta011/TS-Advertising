@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { SiteProvider } from "./context/SiteContext";
 import { AuthProvider } from "./context/AuthContext";
+import ErrorBoundary, { isChunkLoadError, reloadOnceForChunkError } from "./components/common/ErrorBoundary";
 import badgeLogo from "./assets/ts-logo-badge.png";
 
 import PublicLayout from "./layouts/PublicLayout";
@@ -9,28 +10,49 @@ import AdminLayout from "./layouts/AdminLayout";
 import ProtectedRoute from "./admin/ProtectedRoute";
 import { RESOURCE_CONFIGS } from "./admin/resourceConfigs";
 
-// Route-level lazy loading for fast initial paint & small chunks
-const HomePage = lazy(() => import("./pages/HomePage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const ServicesPage = lazy(() => import("./pages/ServicesPage"));
-const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
-const PortfolioPage = lazy(() => import("./pages/PortfolioPage"));
-const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
-const ClientsPage = lazy(() => import("./pages/ClientsPage"));
-const ClientDetailPage = lazy(() => import("./pages/ClientDetailPage"));
-const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage"));
-const CaseStudyDetailPage = lazy(() => import("./pages/CaseStudyDetailPage"));
-const BlogPage = lazy(() => import("./pages/BlogPage"));
-const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
-const GetQuotePage = lazy(() => import("./pages/GetQuotePage"));
+// Eagerly loaded core public pages so nav clicks never flash white or fail on chunk loads
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ServicesPage from "./pages/ServicesPage";
+import ServiceDetailPage from "./pages/ServiceDetailPage";
+import PortfolioPage from "./pages/PortfolioPage";
+import ClientsPage from "./pages/ClientsPage";
+import ContactPage from "./pages/ContactPage";
+import GetQuotePage from "./pages/GetQuotePage";
 
-const AdminLoginPage = lazy(() => import("./admin/AdminLoginPage"));
-const AdminOverviewPage = lazy(() => import("./admin/AdminOverviewPage"));
-const AdminEnquiriesPage = lazy(() => import("./admin/AdminEnquiriesPage"));
-const AdminMediaPage = lazy(() => import("./admin/AdminMediaPage"));
-const AdminSettingsPages = lazy(() => import("./admin/AdminSettingsPages"));
-const ResourceManager = lazy(() => import("./admin/components/ResourceManager"));
+function lazyWithRetry(importer) {
+  return lazy(async () => {
+    try {
+      return await importer();
+    } catch (err) {
+      if (isChunkLoadError(err)) {
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        try {
+          return await importer();
+        } catch (retryErr) {
+          reloadOnceForChunkError();
+          throw retryErr;
+        }
+      }
+      throw err;
+    }
+  });
+}
+
+// Secondary & Admin routes lazy-loaded with automatic stale-chunk retry
+const ProjectDetailPage = lazyWithRetry(() => import("./pages/ProjectDetailPage"));
+const ClientDetailPage = lazyWithRetry(() => import("./pages/ClientDetailPage"));
+const CaseStudiesPage = lazyWithRetry(() => import("./pages/CaseStudiesPage"));
+const CaseStudyDetailPage = lazyWithRetry(() => import("./pages/CaseStudyDetailPage"));
+const BlogPage = lazyWithRetry(() => import("./pages/BlogPage"));
+const BlogDetailPage = lazyWithRetry(() => import("./pages/BlogDetailPage"));
+
+const AdminLoginPage = lazyWithRetry(() => import("./admin/AdminLoginPage"));
+const AdminOverviewPage = lazyWithRetry(() => import("./admin/AdminOverviewPage"));
+const AdminEnquiriesPage = lazyWithRetry(() => import("./admin/AdminEnquiriesPage"));
+const AdminMediaPage = lazyWithRetry(() => import("./admin/AdminMediaPage"));
+const AdminSettingsPages = lazyWithRetry(() => import("./admin/AdminSettingsPages"));
+const ResourceManager = lazyWithRetry(() => import("./admin/components/ResourceManager"));
 
 function PageLoader() {
   return (
@@ -56,6 +78,14 @@ function PageLoader() {
   );
 }
 
+function safeScrollTop() {
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  } catch {
+    window.scrollTo(0, 0);
+  }
+}
+
 function ScrollToTop() {
   const { pathname, search, hash, key } = useLocation();
 
@@ -68,10 +98,8 @@ function ScrollToTop() {
       }
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    const rafId = requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    });
+    safeScrollTop();
+    const rafId = requestAnimationFrame(safeScrollTop);
     return () => cancelAnimationFrame(rafId);
   }, [pathname, search, hash, key]);
 
@@ -82,56 +110,58 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <AuthProvider>
-        <SiteProvider>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              {/* Public Agency Website */}
-              <Route element={<PublicLayout />}>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/services/:slug" element={<ServiceDetailPage />} />
-                <Route path="/portfolio" element={<PortfolioPage />} />
-                <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
-                <Route path="/clients" element={<ClientsPage />} />
-                <Route path="/clients/:slug" element={<ClientDetailPage />} />
-                <Route path="/case-studies" element={<CaseStudiesPage />} />
-                <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
-                <Route path="/blog" element={<BlogPage />} />
-                <Route path="/blog/:slug" element={<BlogDetailPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/get-a-quote" element={<GetQuotePage />} />
-              </Route>
-
-              {/* Admin Auth */}
-              <Route path="/admin/login" element={<AdminLoginPage />} />
-
-              {/* Protected Admin Dashboard */}
-              <Route element={<ProtectedRoute />}>
-                <Route path="/admin" element={<AdminLayout />}>
-                  <Route index element={<AdminOverviewPage />} />
-                  <Route path="enquiries" element={<AdminEnquiriesPage />} />
-                  <Route path="services" element={<ResourceManager config={RESOURCE_CONFIGS.services} />} />
-                  <Route path="clients" element={<ResourceManager config={RESOURCE_CONFIGS.clients} />} />
-                  <Route path="portfolio" element={<ResourceManager config={RESOURCE_CONFIGS.projects} />} />
-                  <Route path="case-studies" element={<ResourceManager config={RESOURCE_CONFIGS.caseStudies} />} />
-                  <Route path="testimonials" element={<ResourceManager config={RESOURCE_CONFIGS.testimonials} />} />
-                  <Route path="blogs" element={<ResourceManager config={RESOURCE_CONFIGS.blogs} />} />
-                  <Route path="team" element={<ResourceManager config={RESOURCE_CONFIGS.team} />} />
-                  <Route path="media" element={<AdminMediaPage />} />
-                  <Route path="content" element={<AdminSettingsPages mode="content" />} />
-                  <Route path="seo" element={<AdminSettingsPages mode="seo" />} />
-                  <Route path="settings" element={<AdminSettingsPages mode="settings" />} />
+      <ErrorBoundary>
+        <AuthProvider>
+          <SiteProvider>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                {/* Public Agency Website */}
+                <Route element={<PublicLayout />}>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="/services" element={<ServicesPage />} />
+                  <Route path="/services/:slug" element={<ServiceDetailPage />} />
+                  <Route path="/portfolio" element={<PortfolioPage />} />
+                  <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
+                  <Route path="/clients" element={<ClientsPage />} />
+                  <Route path="/clients/:slug" element={<ClientDetailPage />} />
+                  <Route path="/case-studies" element={<CaseStudiesPage />} />
+                  <Route path="/case-studies/:slug" element={<CaseStudyDetailPage />} />
+                  <Route path="/blog" element={<BlogPage />} />
+                  <Route path="/blog/:slug" element={<BlogDetailPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
+                  <Route path="/get-a-quote" element={<GetQuotePage />} />
                 </Route>
-              </Route>
 
-              {/* Fallback */}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </SiteProvider>
-      </AuthProvider>
+                {/* Admin Auth */}
+                <Route path="/admin/login" element={<AdminLoginPage />} />
+
+                {/* Protected Admin Dashboard */}
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/admin" element={<AdminLayout />}>
+                    <Route index element={<AdminOverviewPage />} />
+                    <Route path="enquiries" element={<AdminEnquiriesPage />} />
+                    <Route path="services" element={<ResourceManager config={RESOURCE_CONFIGS.services} />} />
+                    <Route path="clients" element={<ResourceManager config={RESOURCE_CONFIGS.clients} />} />
+                    <Route path="portfolio" element={<ResourceManager config={RESOURCE_CONFIGS.projects} />} />
+                    <Route path="case-studies" element={<ResourceManager config={RESOURCE_CONFIGS.caseStudies} />} />
+                    <Route path="testimonials" element={<ResourceManager config={RESOURCE_CONFIGS.testimonials} />} />
+                    <Route path="blogs" element={<ResourceManager config={RESOURCE_CONFIGS.blogs} />} />
+                    <Route path="team" element={<ResourceManager config={RESOURCE_CONFIGS.team} />} />
+                    <Route path="media" element={<AdminMediaPage />} />
+                    <Route path="content" element={<AdminSettingsPages mode="content" />} />
+                    <Route path="seo" element={<AdminSettingsPages mode="seo" />} />
+                    <Route path="settings" element={<AdminSettingsPages mode="settings" />} />
+                  </Route>
+                </Route>
+
+                {/* Fallback */}
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </SiteProvider>
+        </AuthProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

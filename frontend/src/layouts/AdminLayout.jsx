@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Suspense, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Briefcase,
@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import horizontalLogo from "../assets/ts-logo-horizontal-transparent.png";
 import { useAuth } from "../context/AuthContext";
+import ErrorBoundary from "../components/common/ErrorBoundary";
+import badgeLogo from "../assets/ts-logo-badge.png";
 
 const ADMIN_NAV = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, end: true },
@@ -41,6 +43,7 @@ const ADMIN_NAV = [
 export default function AdminLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleLogout = async () => {
@@ -134,7 +137,20 @@ export default function AdminLayout() {
         </header>
 
         <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
-          <Outlet />
+          <ErrorBoundary resetKey={pathname}>
+            <Suspense
+              fallback={
+                <div className="min-h-[50vh] flex items-center justify-center">
+                  <div className="relative w-14 h-14 flex items-center justify-center">
+                    <div className="absolute inset-0 rounded-full border-[3px] border-[#E9E5FF] border-t-[#6D28D9] animate-spin" />
+                    <img src={badgeLogo} alt="TS Advertising" className="w-7 h-7 object-contain" />
+                  </div>
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
     </div>
