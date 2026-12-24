@@ -11,35 +11,35 @@ import metaAdsImg from "../../assets/services/service-meta-ads.png";
 const SERVICE_HERO_IMAGES = {
   "website-development": {
     src: webDevImg,
-    alt: "Isolated responsive website laptop and smartphone showcase",
+    alt: "Responsive website laptop and smartphone showcase",
   },
   "app-development": {
     src: appDevImg,
-    alt: "Isolated Android and iOS mobile app smartphones showcase",
+    alt: "Android and iOS mobile app smartphones showcase",
   },
   "digital-marketing": {
     src: digitalMarketingImg,
-    alt: "Isolated digital marketing growth charts laptop and 3D icons",
+    alt: "Digital marketing growth charts laptop and 3D icons",
   },
   seo: {
     src: seoImg,
-    alt: "Isolated search engine optimization top ranking laptop and magnifying lens",
+    alt: "Search engine optimization top ranking laptop and magnifying lens",
   },
   "social-media-management": {
     src: socialMediaImg,
-    alt: "Isolated smartphone social media feed with floating 3D engagement icons",
+    alt: "Smartphone social media feed with floating 3D engagement icons",
   },
   "graphic-designing": {
     src: graphicDesignImg,
-    alt: "Isolated iPad Pro vector logo design with Apple Pencil and purple color swatches",
+    alt: "iPad Pro vector logo design with Apple Pencil and purple color swatches",
   },
   "video-editing-content-creation": {
     src: videoEditingImg,
-    alt: "Isolated video editing laptop, cinema camera, and vertical reel smartphone rig",
+    alt: "Video editing laptop, cinema camera, and vertical reel smartphone rig",
   },
   "meta-ads-paid-advertising": {
     src: metaAdsImg,
-    alt: "Isolated Meta Ads Manager laptop and Instagram sponsored ad smartphone",
+    alt: "Meta Ads Manager laptop and Instagram sponsored ad smartphone",
   },
 };
 
@@ -51,32 +51,27 @@ export default function ServiceHeroVisual({ service }) {
   };
 
   return (
-    <div className="relative flex items-center justify-center py-2">
-      {/* Soft Ambient Purple Aura */}
-      <div className="pointer-events-none absolute inset-10 rounded-full bg-[#6254E8]/12 blur-3xl" />
-
-      {/* True Transparent Cutout PNG — Zero Background, Zero Square Container */}
-      <motion.img
-        key={asset.src}
-        src={asset.src}
-        alt={asset.alt}
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
-        animate={
-          prefersReducedMotion
-            ? { opacity: 1, scale: 1, y: 0 }
-            : { opacity: 1, scale: 1, y: [0, -8, 0] }
-        }
-        transition={
-          prefersReducedMotion
-            ? { duration: 0.45 }
-            : {
-                opacity: { duration: 0.5, ease: "easeOut" },
-                scale: { duration: 0.5, ease: "easeOut" },
-                y: { duration: 6.2, repeat: Infinity, ease: "easeInOut", delay: 0.45 },
-              }
-        }
-        className="relative z-10 w-full max-w-[540px] lg:max-w-[570px] max-h-[420px] h-auto object-contain select-none drop-shadow-[0_22px_36px_rgba(64,51,185,0.18)]"
+    <motion.div
+      key={asset.src}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-[540px] lg:max-w-[570px]"
+    >
+      {/* Subtle Offset Outline Accent (matches About hero frame) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden sm:block absolute -bottom-3 -right-3 top-3 left-3 rounded-[28px] border border-[#DDD4FE] bg-[#F5F1FF]/45"
       />
-    </div>
+
+      {/* Crisp Pure-White Studio Stage — eliminates cutout edge halos */}
+      <div className="relative z-10 rounded-[28px] bg-white border border-[#E5DFFA] p-6 sm:p-8 shadow-[0_12px_32px_-20px_rgba(64,51,185,0.18)] flex items-center justify-center aspect-[16/11.5] overflow-hidden">
+        <img
+          src={asset.src}
+          alt={asset.alt}
+          className="w-full h-full max-h-[340px] object-contain select-none"
+        />
+      </div>
+    </motion.div>
   );
 }
